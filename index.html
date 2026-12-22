@@ -46,6 +46,7 @@ details.faq summary::-webkit-details-marker{display:none}
 <div class="bg-navy text-white text-center text-sm py-2 px-4">
   <span data-i18n="topbar">🎉 যাত্রাবাড়ী মক্তবে নতুন ব্যাচে ভর্তি চলছে — আসন সীমিত!</span>
   <a class="underline font-bold text-gold ms-2" href="https://wa.me/8801839382249" target="_blank" rel="noopener" data-i18n="topbar_cta">WhatsApp-এ জানুন</a>
+  <span class="block sm:inline sm:ms-3 text-blue-100">🌙 <span id="hijri-date"></span></span>
 </div>
 
 <!-- Header -->
@@ -463,6 +464,18 @@ foot_copy:"© معهد سجدة — جميع الحقوق محفوظة"}
 };
 const BN={};
 document.querySelectorAll('[data-i18n]').forEach(el=>{BN[el.dataset.i18n]=el.textContent;});
+
+function updateHijri(lang){
+  var el=document.getElementById('hijri-date');if(!el)return;
+  try{
+    var loc=lang==='ar'?'ar-u-ca-islamic':(lang==='en'?'en-u-ca-islamic':'bn-BD-u-ca-islamic');
+    var parts=new Intl.DateTimeFormat(loc,{day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date());
+    var get=function(t){var p=parts.find(function(x){return x.type===t;});return p?p.value:'';};
+    var label=lang==='ar'?'التاريخ الهجري اليوم: ':(lang==='en'?"Today's Hijri date: ":'আজকের আরবি তারিখ: ');
+    var era=lang==='ar'?' هـ':(lang==='en'?' AH':' হিজরি');
+    el.textContent=label+get('day')+' '+get('month')+' '+get('year')+era;
+  }catch(e){el.textContent='';}
+}
 function setLang(lang){
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const k=el.dataset.i18n;
@@ -471,12 +484,13 @@ function setLang(lang){
   document.documentElement.lang=lang;
   document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
   document.body.classList.toggle('ar',lang==='ar');
+  updateHijri(lang);
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
   try{localStorage.setItem('sizdah-lang',lang);}catch(e){}
 }
 document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 let saved='bn';try{saved=localStorage.getItem('sizdah-lang')||'bn';}catch(e){}
-if(saved!=='bn')setLang(saved);
+if(saved!=='bn')setLang(saved);else updateHijri('bn');
 
 /* Scroll reveal: elements slide in from both sides (Tahzib-style) */
 (function(){
