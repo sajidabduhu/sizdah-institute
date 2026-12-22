@@ -777,7 +777,7 @@ document.querySelectorAll('.fade-in-up').forEach(el=>io.observe(el));
     var label=lang==='ar'?'التاريخ الهجري اليوم: ':(lang==='en'?'Today (Hijri): ':'আজকের আরবি তারিখ: ');
     var el=document.getElementById('hijri-date');
     var tries=[loc,'en-u-ca-islamic','ar-SA-u-ca-islamic'];
-    for(var i=0;i<tries.length;i++){ try{ el.textContent=label+new Intl.DateTimeFormat(tries[i],{day:'numeric',month:'long',year:'numeric'}).format(new Date()); if(el.textContent.length>label.length) break; }catch(e){} }
+    for(var i=0;i<tries.length;i++){ try{ var p=new Intl.DateTimeFormat(tries[i],{day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date()); var m={}; p.forEach(function(x){m[x.type]=x.value;}); var suffix=lang==='ar'?' هـ':(lang==='en'?' AH':' হিজরি'); el.textContent=label+m.day+' '+m.month+' '+m.year+suffix; break; }catch(e){} }
   }
   hijri();
   document.querySelectorAll('.lang-btn').forEach(function(b){b.addEventListener('click',function(){setTimeout(hijri,50);});});
