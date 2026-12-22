@@ -119,6 +119,10 @@ input::placeholder{color:#94a3b8}
             <i class="fa-regular fa-calendar text-gold-dark"></i><span data-i18n="upcomingCourses">আসন্ন কোর্সসমূহ</span>
           </a>
         </div>
+        <a href="tel:+8801839382249" class="mt-5 inline-flex items-center gap-2 text-navy font-bold text-base sm:text-lg hover:text-gold-dark transition">
+          <span class="w-9 h-9 rounded-full bg-gold/20 flex items-center justify-center"><i class="fa-solid fa-phone text-sm text-gold-dark"></i></span>
+          <span dir="ltr">+880 1839-382249</span>
+        </a>
       </div>
       <div class="lg:col-span-7 relative">
         <div class="relative rounded-[2rem] overflow-hidden shadow-2xl aspect-[16/10] bg-navy">
@@ -771,7 +775,9 @@ document.querySelectorAll('.fade-in-up').forEach(el=>io.observe(el));
     var lang=(localStorage.getItem('sizdah-lang')||document.documentElement.lang||'bn');
     var loc=lang==='ar'?'ar-u-ca-islamic':(lang==='en'?'en-u-ca-islamic':'bn-BD-u-ca-islamic');
     var label=lang==='ar'?'التاريخ الهجري اليوم: ':(lang==='en'?'Today (Hijri): ':'আজকের আরবি তারিখ: ');
-    try{ document.getElementById('hijri-date').textContent=label+new Intl.DateTimeFormat(loc,{day:'numeric',month:'long',year:'numeric'}).format(new Date()); }catch(e){}
+    var el=document.getElementById('hijri-date');
+    var tries=[loc,'en-u-ca-islamic','ar-SA-u-ca-islamic'];
+    for(var i=0;i<tries.length;i++){ try{ el.textContent=label+new Intl.DateTimeFormat(tries[i],{day:'numeric',month:'long',year:'numeric'}).format(new Date()); if(el.textContent.length>label.length) break; }catch(e){} }
   }
   hijri();
   document.querySelectorAll('.lang-btn').forEach(function(b){b.addEventListener('click',function(){setTimeout(hijri,50);});});
